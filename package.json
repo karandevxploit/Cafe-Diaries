@@ -1,0 +1,24 @@
+{
+  "name": "cafe-diaries",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/App.jsx",
+  "scripts": {
+    "test": "node test.cjs",
+    "build": "node build.cjs && node offline.cjs",
+    "dev": "npm run build && node preview.cjs",
+    "start": "node preview.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "tailwindcss": "4.3.5",
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

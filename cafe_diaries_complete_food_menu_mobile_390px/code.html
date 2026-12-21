@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Delicious Chapters — Mobile Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- COMPACT MOBILE HEADER -->
+  <header class="sticky top-0 z-40 px-page-margin-mobile pt-gutter-sm">
+    <nav aria-label="Mobile navigation" class="bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm shadow-sm flex items-center justify-between">
+      <a href="../homepage-mobile/HomepageMobile.html" aria-label="Back to home" class="inline-flex items-center justify-center w-9 h-9 text-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+      </a>
+      <span data-design-text-token="title-lg" class="font-headline text-title-lg text-secondary">The Delicious Chapters</span>
+      <a href="../shopping-bag-mobile/ShoppingBagMobile.html" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-secondary">
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+        <span id="mobile-menu-bag" data-design-text-token="label-sm" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="px-page-margin-mobile pt-gutter-lg flex flex-col gap-gutter-md">
+    <div>
+      <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Digital Diary Menu</span>
+      <h1 data-design-text-token="display-md-mobile" class="font-display text-display-md-mobile text-on-surface">The Delicious Chapters.</h1>
+    </div>
+
+    <!-- Search + Dietary Filter -->
+    <div class="flex flex-col gap-gutter-sm">
+      <label class="relative flex items-center w-full">
+        <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-body-lg" aria-hidden="true">search</span>
+        <input id="m-search" type="search" placeholder="Search pasta, coffee, crepes..." class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface">
+      </label>
+
+      <div class="inline-flex border border-outline-variant rounded-sm bg-surface-container-lowest p-1 gap-1 self-start">
+        <button type="button" data-diet="all" class="m-diet-btn bg-primary text-on-primary px-gutter-md py-1 rounded-xs font-label text-label-lg">All</button>
+        <button type="button" data-diet="veg" class="m-diet-btn text-on-surface px-gutter-md py-1 rounded-xs font-label text-label-lg">Veg</button>
+        <button type="button" data-diet="non-veg" class="m-diet-btn text-on-surface px-gutter-md py-1 rounded-xs font-label text-label-lg">Non-Veg</button>
+      </div>
+    </div>
+
+    <!-- Swipeable Categories -->
+    <div class="flex overflow-x-auto no-scrollbar gap-gutter-xs pb-gutter-xs border-b border-outline-variant">
+      <button type="button" data-cat="All Items" class="m-cat-btn bg-secondary text-on-secondary px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">All Items</button>
+      <button type="button" data-cat="Coffee &amp; Beverages" class="m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">Coffee &amp; Beverages</button>
+      <button type="button" data-cat="Pasta &amp; Pizza" class="m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">Pasta &amp; Pizza</button>
+      <button type="button" data-cat="Burgers &amp; Sandwiches" class="m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">Burgers &amp; Sandwiches</button>
+      <button type="button" data-cat="Starters" class="m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">Starters</button>
+      <button type="button" data-cat="Main Course" class="m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">Main Course</button>
+      <button type="button" data-cat="Desserts" class="m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap">Desserts</button>
+    </div>
+
+    <!-- Mobile Menu List -->
+    <div id="m-menu-list" class="flex flex-col gap-gutter-md"></div>
+  </main>
+
+  <!-- STICKY SHOPPING BAG SUMMARY -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-secondary text-on-secondary px-page-margin-mobile py-gutter-sm border-t border-outline flex items-center justify-between">
+    <div>
+      <p data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums"><span id="m-sticky-count">2</span> Items · ₹<span id="m-sticky-total">628</span></p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent">WhatsApp Direct Order</p>
+    </div>
+    <a href="../shopping-bag-mobile/ShoppingBagMobile.html" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">
+      View Bag
+    </a>
+  </div>
+
+  <script data-stitch-original-script="26d71de4e3d992d6===../../images/dish_pink_sauce_pasta.jpg|||67b8fd2c12a168a9===../../images/dish_baked_mac_cheese.jpg|||0bc5e36710a00a4d===../../images/dish_cigar_rolls.jpg|||70f77ae598141627===../../images/dish_nutella_frappe.jpg|||dc94554c917bcc68===../../images/dish_cold_brew.jpg|||d0ac086d3d613e9c===../../images/dish_grilled_cottage_steak.jpg|||8a29c42fc8d76469===../../images/cat_burgers_sandwiches.jpg|||48cd3f31f31b0f93===../../images/dish_brownie_nutella_crepe.jpg">
+    const ITEMS = [
+      { id: 1, name: "Pink Sauce Pasta", category: "Pasta & Pizza", diet: "veg", price: 349, img: "https://lh3.googleusercontent.com/aida/ALJJyrCROa_SPGs7PIs2YnuF41vvjyCcA6dZQn3RAGxZcfNqLA1cIEiJRJZyOYa26Ux4mrLkEKlh57SVwTzyGwuTh-JKEBn9EaeBoLrV5XrUJKa33ihlj4Zoj7RvBlt-HCycIxPk1M96mI4qH6UqnERIciFT0PY6Cay-IW9efEZ32_p-006CUwXhnGwiiDAnTQzCYaEpm3riivZp5Pvzey2Q3hzxpAU5aJ0TWaGucOYrvVfqyjZzUh1HGa39AcfxUBxkVpg", desc: "Velvety tomato-cream pasta with roasted garlic.", qty: 1 },
+      { id: 2, name: "Baked Mac & Cheese", category: "Pasta & Pizza", diet: "veg", price: 369, img: "https://lh3.googleusercontent.com/aida/ALJJyrDQQeEY3diI9dkzCKHSpsYAwz1BX6IHVkIEYgbCA1za0sAp5pY58Fg1mya2CCuBfIaDznpMhiBpQ8Czo9uSEVsD5-fwp22pzA4mpLjDGcyj3Y5XxRuyhYq_WFg8IB8csij7EV6gcaQ-hLjfEHihannDc5ZfwBFwU6kaN9BTuDQIAMd5Dv7MJPsWUSvsJ3PJg93rw35psNmHtkGmFwZOpfxeuFD0d76Pll5vgxLrI1L2x-hnwwZgB9SssSsAL-z_BbM", desc: "Three-cheese macaroni baked under herb crust.", qty: 0 },
+      { id: 3, name: "Cigar Rolls", category: "Starters", diet: "veg", price: 249, img: "https://lh3.googleusercontent.com/aida/ALJJyrCEBlKYBWUtWW86jxr4qZny5RJJes5b6faCb7EKeDHTkmtegVgEaO7B1udzOOR2xjlvE0ehSYZ1VrchvYwzdVxd9ikoCDuc0fQPe0ELAFnjNkjtJCFyapSh42LtHAvoilWsTAiyNokS-Zxj-HZyc1p4-Lff1_NakmI_3lF8-s69ka-0vc8Z0DerM-GIprz18e3vbJyfWelodvaB9OntolPAdOVNGJwjPP4C7_TisoIas6Gevo-XeYDoUZY3", desc: "Crisp golden rolls with spiced veggies and cheese.", qty: 0 },
+      { id: 4, name: "Nutella Frappe", category: "Coffee & Beverages", diet: "veg", price: 279, img: "https://lh3.googleusercontent.com/aida/ALJJyrCGMcmJEW7a9snaK5Gr_I3XlZlrO0F4OYVW8dzruPPBbUaXJx-Kbj358mPegAumVytSE2MvgqKGA6kTsKzmQMshjCPEfR7VjnkTABYDbd1XP8V4Ze04Wpy8lTbpXDlvlzUcMGDlUlLfkkoF-q-23bfZMOmwREZJVMH4k5Ax9x6CBxv-b6bBP3Qkk_36HPKxPuAK25iWjE2lFNttHbYHdWLCFoLymqo_fwi6iVxcWwU2tJQL1yxwWdgI8FEnCCaL", desc: "Chilled espresso and hazelnut chocolate.", qty: 1 },
+      { id: 5, name: "Cold Brew Coffee", category: "Coffee & Beverages", diet: "veg", price: 219, img: "https://lh3.googleusercontent.com/aida/ALJJyrB-g6Q4HKK1LzbDL6CKOJttj9_czSUzMSBE-5BWnYLudQ8lURVidTS8K0wzQNFLf457fQJpemYKglIY9DYJTvmnoVIX2WmGGY0PAyDWy3ULKlHazJAnlSV8qrGbLS3Eva1pfTBlfLxBvW_Lau6jLla021f5NSwlc1j-cQZGvZGQzC18mNB3p1HCIPr31tW5GFNJ1U8KVikviF37yW7uNf2OA4hhTuiS9_22uqzfzQopyjO9sEP8pCcbxg", desc: "Slow-steeped 18-hour single-origin brew.", qty: 0 },
+      { id: 6, name: "Grilled Cottage Steak", category: "Main Course", diet: "veg", price: 419, img: "https://lh3.googleusercontent.com/aida/ALJJyrBS-ZfYTqmX2gkmRGT1mriAIBBBglQq7vJJZcUAbnVgEpkwYrc1pR781lg3fXeQYCt5Uvb2hZj0dW3Ou4kIe_HFb482Ku_IXWLjFypm4cpCWjErft1aFg9TyXiYAbJAm_z9jxtCbvV9UgfOAExJPsYhm299zMtDMDAztvd3uCF2VhE6veAmWZ3XjtOxRFXKbjnU8rTVMpncfs2ZTZZ4XZbv1cp3amC5FuFgOvJhNB2qE8Os-L1btFWqiiygyCP-s8hf8Pa5qw", desc: "Herb-marinated paneer steak with mashed potatoes.", qty: 0 },
+      { id: 7, name: "Smoked Chicken Club", category: "Burgers & Sandwiches", diet: "non-veg", price: 329, img: "https://lh3.googleusercontent.com/aida/ALJJyrBghlM1JGQ5F_gJQeIvlCywE4Qa69ntDNe3ibOxIQ2HSIPZI_kfa-ttNLrQv66SLdWrVzfA9pmCwB175t_eYUNR5zkQcHaTMZI5zB1z6JoegF2OT1rT6CxX3K5YZr5exGB1Bj7B13i-NoFrnt9mUIUctDdmz54N-4dMeOIRQyG-WJ2bBRVJV5H139vJtr1Ck0vDb7S0EPLJRwJut8aO_uqLbA6IDd-BfhQnIKDSr72BQZ0psYFqSCBmAhyp7q2w4ufY", desc: "Triple-layered toasted sourdough with grilled chicken.", qty: 0 },
+      { id: 8, name: "Brownie & Nutella Crepe", category: "Desserts", diet: "veg", price: 329, img: "https://lh3.googleusercontent.com/aida/ALJJyrDwdmJiyYhCRi0khjmyPTkLqZhEPFBbkCXPvr4uAhY8QHNURSLKy7nX98oFAOdwTMw7mQrfhSb41NRcVyVNuCLYllOMTCgq3tsy_rcELmUO7NRStM-8i_gMWGD_HduecshaZPT6Z8pJE_SalFjohgOKtgjMcfWmEJS37S2shaCrb3TvZn9iBKS4GJRFFrH2RcFmaXJSFyvBvb5SOAVCAZ6Y8DmHOgs_93bdfTmf4Ek6SBg6p91B4Uato0zx3cfYL70PGFWY6A", desc: "Warm French crepe with brownie pieces.", qty: 0 }
+    ];
+
+    let cat = "All Items";
+    let diet = "all";
+    let q = "";
+
+    function render() {
+      const list = document.getElementById("m-menu-list");
+      const filtered = ITEMS.filter(i => (cat === "All Items" || i.category === cat) && (diet === "all" || i.diet === diet) && i.name.toLowerCase().includes(q.toLowerCase()));
+      list.innerHTML = filtered.map(i => `
+        <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex gap-gutter-md items-center">
+          <img src="${i.img}" alt="${i.name}" class="w-24 h-24 object-cover shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="inline-flex items-center justify-center w-3.5 h-3.5 border ${i.diet === 'veg' ? 'border-veg' : 'border-non-veg'} rounded-xs shrink-0"><span class="w-1.5 h-1.5 rounded-full ${i.diet === 'veg' ? 'bg-veg' : 'bg-non-veg'}"></span></span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">${i.name}</h2>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹${i.price}*</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">${i.desc}</p>
+            <div class="pt-gutter-xs flex justify-end">
+              ${i.qty === 0
+                ? `<button type="button" onclick="mQty(${i.id}, 1)" class="bg-primary text-on-primary px-gutter-md py-1 rounded-sm font-label text-label-lg">Add</button>`
+                : `<div class="inline-flex items-center border border-primary rounded-sm">
+                     <button type="button" onclick="mQty(${i.id}, -1)" class="px-2 py-0.5 text-primary font-label text-label-lg">−</button>
+                     <span class="px-2 font-label text-label-lg tabular-nums">${i.qty}</span>
+                     <button type="button" onclick="mQty(${i.id}, 1)" class="px-2 py-0.5 text-primary font-label text-label-lg">+</button>
+                   </div>`
+              }
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      const count = ITEMS.reduce((s, i) => s + i.qty, 0);
+      const total = ITEMS.reduce((s, i) => s + i.qty * i.price, 0);
+      document.getElementById("mobile-menu-bag").textContent = String(count);
+      document.getElementById("m-sticky-count").textContent = String(count);
+      document.getElementById("m-sticky-total").textContent = String(total);
+    }
+
+    window.mQty = function (id, d) {
+      const item = ITEMS.find(x => x.id === id);
+      if (item) { item.qty = Math.max(0, item.qty + d); render(); }
+    };
+
+    document.querySelectorAll(".m-cat-btn").forEach(b => b.addEventListener("click", () => {
+      cat = b.dataset.cat;
+      document.querySelectorAll(".m-cat-btn").forEach(x => x.className = x === b ? "m-cat-btn bg-secondary text-on-secondary px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap" : "m-cat-btn bg-surface-container-low border border-outline-variant text-on-surface px-gutter-md py-gutter-xs rounded-sm font-label text-label-lg whitespace-nowrap");
+      render();
+    }));
+
+    document.querySelectorAll(".m-diet-btn").forEach(b => b.addEventListener("click", () => {
+      diet = b.dataset.diet;
+      document.querySelectorAll(".m-diet-btn").forEach(x => x.className = x === b ? "m-diet-btn bg-primary text-on-primary px-gutter-md py-1 rounded-xs font-label text-label-lg" : "m-diet-btn text-on-surface px-gutter-md py-1 rounded-xs font-label text-label-lg");
+      render();
+    }));
+
+    document.getElementById("m-search").addEventListener("input", e => { q = e.target.value; render(); });
+    render();
+  </script>
+
+
+</body></html>

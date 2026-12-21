@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One Last Chapter — Cafe Diaries Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex items-center justify-center p-gutter-xl relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- DIMMED BACKDROP -->
+  <div class="fixed inset-0 bg-secondary bg-opacity-55 z-40"></div>
+
+  <!-- CHECKOUT MODAL OVERLAY -->
+  <section data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="checkout-title" class="relative z-50 w-full max-w-4xl bg-surface text-on-surface border border-outline-variant rounded-sm shadow-2xl overflow-hidden">
+    <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+      <div>
+        <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block">Guest WhatsApp Checkout</span>
+        <h1 id="checkout-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">One Last Chapter.</h1>
+      </div>
+      <a href="../shopping-bag-desktop/ShoppingBagDesktop.html" aria-label="Back to shopping bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <form id="checkout-form" class="grid grid-cols-12">
+      <!-- Left: Customer & Address Form -->
+      <div class="col-span-7 p-gutter-xl flex flex-col gap-gutter-md border-r border-outline-variant">
+        <!-- Order Type Toggle -->
+        <div>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block mb-gutter-xs">Order Type</span>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-type="Home Delivery" class="order-type-btn bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg">Home Delivery</button>
+            <button type="button" data-type="Self Pickup" class="order-type-btn bg-surface-container-low border border-outline-variant text-on-surface py-gutter-sm rounded-sm font-label text-label-lg">Self Pickup</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Customer Full Name</span>
+            <input id="c-name" type="text" required placeholder="e.g., Ananya Verma" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Mobile Number</span>
+            <input id="c-phone" type="tel" required placeholder="+91 98XXXXXXXX" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+          </label>
+        </div>
+
+        <!-- Delivery Address Fields (Hidden for Self Pickup) -->
+        <div id="delivery-fields" class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">House or Flat Number</span>
+              <input id="c-house" type="text" placeholder="e.g., Flat 204, B-Block" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Street Address</span>
+              <input id="c-street" type="text" placeholder="e.g., Amar Colony Main Rd" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Area or Locality</span>
+              <input id="c-area" type="text" placeholder="e.g., Lajpat Nagar IV" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Landmark</span>
+              <input id="c-landmark" type="text" placeholder="e.g., Near Central Park" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+            </label>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">City</span>
+              <input id="c-city" type="text" value="New Delhi" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">PIN Code</span>
+              <input id="c-pin" type="text" placeholder="110024" class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md tabular-nums">
+            </label>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Special Instructions</span>
+          <textarea id="c-notes" rows="2" placeholder="Less spicy, extra napkins, ring bell..." class="bg-surface-container-lowest border border-outline-variant rounded-sm px-gutter-md py-gutter-sm font-body text-body-md"></textarea>
+        </label>
+      </div>
+
+      <!-- Right: Order Summary & WhatsApp Submission -->
+      <div class="col-span-5 p-gutter-xl bg-surface-container-low flex flex-col justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-xs">Selected Dishes</h2>
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex justify-between font-body text-body-md">
+              <span>1 × Pink Sauce Pasta</span>
+              <span class="tabular-nums">₹349</span>
+            </li>
+            <li class="flex justify-between font-body text-body-md">
+              <span>1 × Nutella Frappe</span>
+              <span class="tabular-nums">₹279</span>
+            </li>
+          </ul>
+
+          <div class="border-t border-outline-variant pt-gutter-sm flex flex-col gap-gutter-xs">
+            <div class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Subtotal</span><span class="tabular-nums">₹628</span></div>
+            <div id="c-delivery-row" class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Delivery Charges</span><span class="tabular-nums">₹40</span></div>
+            <div class="flex justify-between font-body text-body-md text-on-surface-variant"><span>Taxes (5%)</span><span class="tabular-nums">₹31</span></div>
+            <div class="flex justify-between pt-gutter-xs border-t border-outline-variant font-body text-title-md text-primary">
+              <span>Total Amount</span>
+              <span id="c-total" class="tabular-nums">₹699</span>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-outline-variant p-gutter-md rounded-xs">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+              Cafe Diaries will confirm your order and share payment instructions directly through WhatsApp.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Place Order on WhatsApp</span>
+          </button>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-center">
+            Privacy notice: Your contact and delivery details are shared directly with Cafe Diaries (+91 9953906393) solely for order fulfillment.
+          </p>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <script>
+    let orderType = "Home Delivery";
+    const deliveryFields = document.getElementById("delivery-fields");
+    const deliveryRow = document.getElementById("c-delivery-row");
+    const totalEl = document.getElementById("c-total");
+
+    document.querySelectorAll(".order-type-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        orderType = btn.dataset.type;
+        document.querySelectorAll(".order-type-btn").forEach(b => {
+          b.className = b === btn
+            ? "order-type-btn bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg"
+            : "order-type-btn bg-surface-container-low border border-outline-variant text-on-surface py-gutter-sm rounded-sm font-label text-label-lg";
+        });
+        const isPickup = orderType === "Self Pickup";
+        deliveryFields.hidden = isPickup;
+        deliveryRow.hidden = isPickup;
+        totalEl.textContent = isPickup ? "₹659" : "₹699";
+      });
+    });
+
+    document.getElementById("checkout-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("c-name").value;
+      const phone = document.getElementById("c-phone").value;
+      const address = orderType === "Self Pickup"
+        ? "Self Pickup at Cafe Diaries, Amar Colony"
+        : [document.getElementById("c-house").value, document.getElementById("c-street").value, document.getElementById("c-area").value, document.getElementById("c-landmark").value, document.getElementById("c-city").value, document.getElementById("c-pin").value].filter(Boolean).join(", ");
+      const notes = document.getElementById("c-notes").value || "None";
+      const msg = `New Cafe Diaries Order (${orderType})%0AName: ${name}%0APhone: ${phone}%0AAddress: ${address}%0AItems:%0A- 1 x Pink Sauce Pasta (₹349)%0A- 1 x Nutella Frappe (₹279)%0ATotal: ${totalEl.textContent}%0ANotes: ${notes}`;
+      window.open(`https://wa.me/919953906393?text=${msg}`, "_blank", "noopener");
+    });
+  </script>
+
+
+</body></html>

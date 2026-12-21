@@ -1,0 +1,126 @@
+{
+  "delivery": 40,
+  "taxPercent": 5,
+  "items": [
+    {
+      "id": 1,
+      "name": "Pink Sauce Pasta",
+      "category": "Pasta & Pizza",
+      "diet": "veg",
+      "price": 349,
+      "img": "images/image_11.webp",
+      "desc": "Penne tossed in velvety tomato-cream sauce with roasted garlic and parmesan.",
+      "available": true
+    },
+    {
+      "id": 2,
+      "name": "Baked Mac & Cheese",
+      "category": "Pasta & Pizza",
+      "diet": "veg",
+      "price": 369,
+      "img": "images/image_12.webp",
+      "desc": "Three-cheese macaroni baked under a golden herb crust.",
+      "available": true
+    },
+    {
+      "id": 3,
+      "name": "Margherita Artisanal Pizza",
+      "category": "Pasta & Pizza",
+      "diet": "veg",
+      "price": 399,
+      "img": "images/image_5.webp",
+      "desc": "Thin-crust stone-baked pizza with fresh mozzarella and basil leaves.",
+      "available": true
+    },
+    {
+      "id": 4,
+      "name": "Cigar Rolls",
+      "category": "Starters",
+      "diet": "veg",
+      "price": 249,
+      "img": "images/image_7.webp",
+      "desc": "Crisp golden rolls stuffed with spiced veggies and cheese.",
+      "available": true
+    },
+    {
+      "id": 5,
+      "name": "Peri Peri Fries",
+      "category": "Starters",
+      "diet": "veg",
+      "price": 199,
+      "img": "images/image_15.webp",
+      "desc": "Hand-cut crispy fries dusted in smoky peri peri spice with garlic aioli.",
+      "available": true
+    },
+    {
+      "id": 6,
+      "name": "Truffle Chocolate Shake",
+      "category": "Coffee & Beverages",
+      "diet": "veg",
+      "price": 269,
+      "img": "images/image_13.webp",
+      "desc": "Thick dark chocolate truffle blended silky smooth with cocoa shavings.",
+      "available": true
+    },
+    {
+      "id": 7,
+      "name": "Nutella Frappe",
+      "category": "Coffee & Beverages",
+      "diet": "veg",
+      "price": 279,
+      "img": "images/image_14.webp",
+      "desc": "Chilled espresso and hazelnut chocolate spun with crushed ice and cream.",
+      "available": true
+    },
+    {
+      "id": 8,
+      "name": "Cold Brew Coffee",
+      "category": "Coffee & Beverages",
+      "diet": "veg",
+      "price": 219,
+      "img": "images/image_16.webp",
+      "desc": "Slow-steeped 18-hour single-origin brew served crisp over clear ice.",
+      "available": true
+    },
+    {
+      "id": 9,
+      "name": "Grilled Cottage Steak",
+      "category": "Main Course",
+      "diet": "veg",
+      "price": 419,
+      "img": "images/image_8.webp",
+      "desc": "Herb-marinated paneer steak with mashed potatoes and pepper jus.",
+      "available": true
+    },
+    {
+      "id": 10,
+      "name": "Smoked Chicken Club Sandwich",
+      "category": "Burgers & Sandwiches",
+      "diet": "non-veg",
+      "price": 329,
+      "img": "images/image_6.webp",
+      "desc": "Triple-layered toasted sourdough with herb-grilled chicken and house slaw.",
+      "available": true
+    },
+    {
+      "id": 11,
+      "name": "Chili Garlic Hakka Bowl",
+      "category": "Chinese",
+      "diet": "veg",
+      "price": 289,
+      "img": "images/image_9.webp",
+      "desc": "Wok-tossed noodles with crisp bell peppers, roasted garlic, and soy.",
+      "available": true
+    },
+    {
+      "id": 12,
+      "name": "Brownie & Nutella Crepe",
+      "category": "Desserts",
+      "diet": "veg",
+      "price": 329,
+      "img": "images/image_10.webp",
+      "desc": "Warm French crepe folded with fudgy brownie pieces and Nutella drizzle.",
+      "available": true
+    }
+  ]
+}

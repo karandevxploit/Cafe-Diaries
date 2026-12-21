@@ -1,0 +1,186 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Delicious Picks — Mobile Shopping Bag</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- DIMMED BACKDROP -->
+  <div class="fixed inset-0 bg-secondary bg-opacity-55 z-40"></div>
+
+  <!-- SLIDE-UP MOBILE DRAWER -->
+  <aside aria-label="Mobile Shopping Bag" class="fixed inset-x-0 bottom-0 top-12 z-50 bg-surface text-on-surface rounded-t-lg border-t border-outline-variant shadow-2xl flex flex-col justify-between">
+    <header class="px-page-margin-mobile py-gutter-md border-b border-outline-variant flex items-center justify-between">
+      <div>
+        <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary block">Your Order Diary</span>
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Your Delicious Picks.</h1>
+      </div>
+      <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" aria-label="Close bag" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant text-on-surface">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </a>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-page-margin-mobile py-gutter-md flex flex-col gap-gutter-md">
+      <article class="flex gap-gutter-md pb-gutter-md border-b border-outline-variant items-center">
+        <img src="images/image_1.png" alt="Pink Sauce Pasta" class="w-16 h-16 object-cover border border-outline-variant shrink-0">
+        <div class="flex-1">
+          <div class="flex justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Pink Sauce Pasta</h2>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">₹349</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Qty: 1</p>
+        </div>
+      </article>
+
+      <article class="flex gap-gutter-md pb-gutter-md border-b border-outline-variant items-center">
+        <img src="images/image_2.png" alt="Nutella Frappe" class="w-16 h-16 object-cover border border-outline-variant shrink-0">
+        <div class="flex-1">
+          <div class="flex justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Nutella Frappe</h2>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">₹279</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Qty: 1</p>
+        </div>
+      </article>
+    </div>
+
+    <footer class="px-page-margin-mobile py-gutter-md bg-surface-container-low border-t border-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between"><span class="font-body text-body-md text-on-surface-variant">Subtotal</span><span class="font-body text-body-md tabular-nums">₹628</span></div>
+        <div class="flex justify-between"><span class="font-body text-body-md text-on-surface-variant">Delivery Charges</span><span class="font-body text-body-md tabular-nums">₹40</span></div>
+        <div class="flex justify-between"><span class="font-body text-body-md text-on-surface-variant">Taxes (5%)</span><span class="font-body text-body-md tabular-nums">₹31</span></div>
+        <div class="flex justify-between pt-gutter-xs border-t border-outline-variant">
+          <span class="font-body text-title-md text-on-surface">Total Amount</span>
+          <span class="font-body text-title-md text-primary tabular-nums">₹699</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="inline-flex items-center justify-center border border-secondary text-secondary py-gutter-sm rounded-sm font-label text-label-lg text-center">
+          Continue Exploring
+        </a>
+        <a href="../checkout-mobile/CheckoutMobile.html" class="inline-flex items-center justify-center bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg text-center">
+          Proceed to Checkout
+        </a>
+      </div>
+    </footer>
+  </aside>
+
+
+
+</body></html>

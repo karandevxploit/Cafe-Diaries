@@ -1,0 +1,307 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Delicious Chapters — Cafe Diaries Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- SHARED FLOATING NAVIGATION -->
+  <header class="sticky top-0 z-40 px-gutter-md lg:px-page-margin-desktop pt-gutter-md">
+    <nav aria-label="Primary navigation" class="max-w-7xl mx-auto bg-surface border border-outline-variant rounded-sm px-gutter-md lg:px-gutter-xl py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="../homepage-desktop/HomepageDesktop.html" class="flex items-baseline gap-gutter-sm shrink-0">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary tracking-tight">Cafe Diaries</span>
+        <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Amar Colony</span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-gutter-xl">
+        <li><a href="../homepage-desktop/HomepageDesktop.html" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">Home</a></li>
+        <li><a href="#menu-root" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b border-primary pb-1">Our Menu</a></li>
+        <li><a href="../homepage-desktop/HomepageDesktop.html#our-story" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">Our Story</a></li>
+        <li><a href="../homepage-desktop/HomepageDesktop.html#visit-us" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">Visit Us</a></li>
+      </ul>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../shopping-bag-desktop/ShoppingBagDesktop.html" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-secondary hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="menu-bag-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </a>
+        <a href="../shopping-bag-desktop/ShoppingBagDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider whitespace-nowrap hover:bg-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Order Now</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="menu-root" class="max-w-7xl mx-auto px-page-margin-desktop py-section-sm">
+    <!-- EDITORIAL HEADER -->
+    <div class="flex flex-wrap items-end justify-between gap-gutter-lg pb-gutter-xl border-b border-outline-variant">
+      <div>
+        <span data-design-text-token="handwritten-lg" class="font-handwritten text-handwritten-lg text-primary block mb-gutter-xs">Complete Digital Diary Menu</span>
+        <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface">The Delicious Chapters.</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- Search Food -->
+        <label class="relative flex items-center w-full sm:w-72">
+          <span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-body-lg" aria-hidden="true">search</span>
+          <input id="menu-search" type="search" placeholder="Search pasta, coffee, crepes..." class="w-full bg-surface-container-lowest border border-outline-variant rounded-sm pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+        </label>
+
+        <!-- Veg / Non-Veg Filter -->
+        <div class="inline-flex border border-outline-variant rounded-sm bg-surface-container-lowest p-1 gap-1" role="group" aria-label="Dietary filter">
+          <button type="button" data-diet="all" class="diet-btn bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg whitespace-nowrap">All</button>
+          <button type="button" data-diet="veg" class="diet-btn text-on-surface px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Veg</button>
+          <button type="button" data-diet="non-veg" class="diet-btn text-on-surface px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Non-Veg</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HORIZONTAL CATEGORY NAVIGATION -->
+    <nav aria-label="Menu categories" class="flex items-center gap-gutter-sm py-gutter-lg border-b border-outline-variant overflow-x-auto">
+      <button type="button" data-cat="All Items" class="cat-btn bg-secondary text-on-secondary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg whitespace-nowrap">All Items</button>
+      <button type="button" data-cat="Coffee &amp; Beverages" class="cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Coffee &amp; Beverages</button>
+      <button type="button" data-cat="Pasta &amp; Pizza" class="cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Pasta &amp; Pizza</button>
+      <button type="button" data-cat="Burgers &amp; Sandwiches" class="cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Burgers &amp; Sandwiches</button>
+      <button type="button" data-cat="Starters" class="cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Starters</button>
+      <button type="button" data-cat="Main Course" class="cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Main Course</button>
+      <button type="button" data-cat="Desserts" class="cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap">Desserts</button>
+    </nav>
+
+    <!-- CONFIGURABLE MENU GRID -->
+    <div id="menu-grid" class="grid grid-cols-3 gap-gutter-lg py-gutter-xl"></div>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="bg-secondary text-on-secondary py-section-sm border-t border-outline-variant mt-section-sm">
+    <div class="max-w-7xl mx-auto px-page-margin-desktop flex items-center justify-between">
+      <div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-secondary">Cafe Diaries</span>
+        <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-accent ml-gutter-sm">Every Bite Has a Story.</span>
+      </div>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary opacity-80">*Editable reference prices in INR · WhatsApp +91 9953906393</p>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="26d71de4e3d992d6===../../images/dish_pink_sauce_pasta.jpg|||67b8fd2c12a168a9===../../images/dish_baked_mac_cheese.jpg|||5f480ff305b1015a===../../images/cat_pizza_pasta.jpg|||0bc5e36710a00a4d===../../images/dish_cigar_rolls.jpg|||32cf6fbbab4f90eb===../../images/dish_peri_peri_fries.jpg|||a9b0448d1e72a5aa===../../images/dish_truffle_shake.jpg|||70f77ae598141627===../../images/dish_nutella_frappe.jpg|||dc94554c917bcc68===../../images/dish_cold_brew.jpg|||d0ac086d3d613e9c===../../images/dish_grilled_cottage_steak.jpg|||8a29c42fc8d76469===../../images/cat_burgers_sandwiches.jpg|||f35c72435d111f87===../../images/cat_chinese.jpg|||48cd3f31f31b0f93===../../images/dish_brownie_nutella_crepe.jpg">
+    const MENU_ITEMS = [
+      { id: 1, name: "Pink Sauce Pasta", category: "Pasta & Pizza", diet: "veg", price: 349, img: "https://lh3.googleusercontent.com/aida/ALJJyrCROa_SPGs7PIs2YnuF41vvjyCcA6dZQn3RAGxZcfNqLA1cIEiJRJZyOYa26Ux4mrLkEKlh57SVwTzyGwuTh-JKEBn9EaeBoLrV5XrUJKa33ihlj4Zoj7RvBlt-HCycIxPk1M96mI4qH6UqnERIciFT0PY6Cay-IW9efEZ32_p-006CUwXhnGwiiDAnTQzCYaEpm3riivZp5Pvzey2Q3hzxpAU5aJ0TWaGucOYrvVfqyjZzUh1HGa39AcfxUBxkVpg", desc: "Penne tossed in velvety tomato-cream sauce with roasted garlic and parmesan.", qty: 1 },
+      { id: 2, name: "Baked Mac & Cheese", category: "Pasta & Pizza", diet: "veg", price: 369, img: "https://lh3.googleusercontent.com/aida/ALJJyrDQQeEY3diI9dkzCKHSpsYAwz1BX6IHVkIEYgbCA1za0sAp5pY58Fg1mya2CCuBfIaDznpMhiBpQ8Czo9uSEVsD5-fwp22pzA4mpLjDGcyj3Y5XxRuyhYq_WFg8IB8csij7EV6gcaQ-hLjfEHihannDc5ZfwBFwU6kaN9BTuDQIAMd5Dv7MJPsWUSvsJ3PJg93rw35psNmHtkGmFwZOpfxeuFD0d76Pll5vgxLrI1L2x-hnwwZgB9SssSsAL-z_BbM", desc: "Three-cheese macaroni baked under a golden herb crust.", qty: 0 },
+      { id: 3, name: "Margherita Artisanal Pizza", category: "Pasta & Pizza", diet: "veg", price: 399, img: "https://lh3.googleusercontent.com/aida/ALJJyrAHqi1nDP_Xc33n19m5XiBB95AKbvnqgNtavLLJaqu1SLizw2dLn3uQAbUeOBNrVFtu-Zj-QZirnIyFGvjWJf6h_rD5YjCFIQPF1VIHGdP512oYIH8yg6V22b_gxBstlPD_DXYT_56dM7lwOm8kULWI6JLfoASdLnA34P3T_CHvuypyz-UbU-ZRjE95PlsKOtQxyA3_OtY_4c1ZCfUsbkyrFmN1wWXisuZF4vFJsm2e7xu4r9Xlc7Y8SuE", desc: "Thin-crust stone-baked pizza with fresh mozzarella and basil leaves.", qty: 0 },
+      { id: 4, name: "Cigar Rolls", category: "Starters", diet: "veg", price: 249, img: "https://lh3.googleusercontent.com/aida/ALJJyrCEBlKYBWUtWW86jxr4qZny5RJJes5b6faCb7EKeDHTkmtegVgEaO7B1udzOOR2xjlvE0ehSYZ1VrchvYwzdVxd9ikoCDuc0fQPe0ELAFnjNkjtJCFyapSh42LtHAvoilWsTAiyNokS-Zxj-HZyc1p4-Lff1_NakmI_3lF8-s69ka-0vc8Z0DerM-GIprz18e3vbJyfWelodvaB9OntolPAdOVNGJwjPP4C7_TisoIas6Gevo-XeYDoUZY3", desc: "Crisp golden rolls stuffed with spiced veggies and cheese.", qty: 0 },
+      { id: 5, name: "Peri Peri Fries", category: "Starters", diet: "veg", price: 199, img: "https://lh3.googleusercontent.com/aida/ALJJyrBh1MCdYRQZaY46xxE-VDf0DvQMJQyEKKJYcsesibk-7PxbENs1bDxHl3GUBr28XYXyseEs5dE5Gn19oxp2_ABnBxibeTV2fOSWodhMiI0_KcVctegGKR7mhqAtcOMmVmRpfe52-A1hNGXk8OBMCKis5waXs9vOPUzTbARLEhT73ZR4o5jWNJdNEKYlb3PTC52f9Qriy0YXM9JAnbQdGvtOeM5fBB7JMw5lAQLsQIk9HTTayosdjgjqbdw2OrU5Og", desc: "Hand-cut crispy fries dusted in smoky peri peri spice with garlic aioli.", qty: 0 },
+      { id: 6, name: "Truffle Chocolate Shake", category: "Coffee & Beverages", diet: "veg", price: 269, img: "https://lh3.googleusercontent.com/aida/ALJJyrAfJKh6kNn6P-2x7K8_X-gV9ePOy5GEA1AcHtMe8zt1euebimGaVnYsEJEICS8yT1QXAzZAPPrsEX9q9e13AuFkr2qLQaS6FlsB-Xtczo3Uoa3tv_aDS5rF6T9wFaEINmoOk-c6MHB2qLNPp1qc4pkVcNumJCMSwuYHyPBUboZbMi0Jt7NRc2zj7dBo3K8NusqF8Eln-9592mGxHX9je7SIaQY1Dh4Cq9DQ4Ay0tBJPgUXlxlJvl1Zfnzo3yd8", desc: "Thick dark chocolate truffle blended silky smooth with cocoa shavings.", qty: 0 },
+      { id: 7, name: "Nutella Frappe", category: "Coffee & Beverages", diet: "veg", price: 279, img: "https://lh3.googleusercontent.com/aida/ALJJyrCGMcmJEW7a9snaK5Gr_I3XlZlrO0F4OYVW8dzruPPBbUaXJx-Kbj358mPegAumVytSE2MvgqKGA6kTsKzmQMshjCPEfR7VjnkTABYDbd1XP8V4Ze04Wpy8lTbpXDlvlzUcMGDlUlLfkkoF-q-23bfZMOmwREZJVMH4k5Ax9x6CBxv-b6bBP3Qkk_36HPKxPuAK25iWjE2lFNttHbYHdWLCFoLymqo_fwi6iVxcWwU2tJQL1yxwWdgI8FEnCCaL", desc: "Chilled espresso and hazelnut chocolate spun with crushed ice and cream.", qty: 1 },
+      { id: 8, name: "Cold Brew Coffee", category: "Coffee & Beverages", diet: "veg", price: 219, img: "https://lh3.googleusercontent.com/aida/ALJJyrB-g6Q4HKK1LzbDL6CKOJttj9_czSUzMSBE-5BWnYLudQ8lURVidTS8K0wzQNFLf457fQJpemYKglIY9DYJTvmnoVIX2WmGGY0PAyDWy3ULKlHazJAnlSV8qrGbLS3Eva1pfTBlfLxBvW_Lau6jLla021f5NSwlc1j-cQZGvZGQzC18mNB3p1HCIPr31tW5GFNJ1U8KVikviF37yW7uNf2OA4hhTuiS9_22uqzfzQopyjO9sEP8pCcbxg", desc: "Slow-steeped 18-hour single-origin brew served crisp over clear ice.", qty: 0 },
+      { id: 9, name: "Grilled Cottage Steak", category: "Main Course", diet: "veg", price: 419, img: "https://lh3.googleusercontent.com/aida/ALJJyrBS-ZfYTqmX2gkmRGT1mriAIBBBglQq7vJJZcUAbnVgEpkwYrc1pR781lg3fXeQYCt5Uvb2hZj0dW3Ou4kIe_HFb482Ku_IXWLjFypm4cpCWjErft1aFg9TyXiYAbJAm_z9jxtCbvV9UgfOAExJPsYhm299zMtDMDAztvd3uCF2VhE6veAmWZ3XjtOxRFXKbjnU8rTVMpncfs2ZTZZ4XZbv1cp3amC5FuFgOvJhNB2qE8Os-L1btFWqiiygyCP-s8hf8Pa5qw", desc: "Herb-marinated paneer steak with mashed potatoes and pepper jus.", qty: 0 },
+      { id: 10, name: "Smoked Chicken Club Sandwich", category: "Burgers & Sandwiches", diet: "non-veg", price: 329, img: "https://lh3.googleusercontent.com/aida/ALJJyrBghlM1JGQ5F_gJQeIvlCywE4Qa69ntDNe3ibOxIQ2HSIPZI_kfa-ttNLrQv66SLdWrVzfA9pmCwB175t_eYUNR5zkQcHaTMZI5zB1z6JoegF2OT1rT6CxX3K5YZr5exGB1Bj7B13i-NoFrnt9mUIUctDdmz54N-4dMeOIRQyG-WJ2bBRVJV5H139vJtr1Ck0vDb7S0EPLJRwJut8aO_uqLbA6IDd-BfhQnIKDSr72BQZ0psYFqSCBmAhyp7q2w4ufY", desc: "Triple-layered toasted sourdough with herb-grilled chicken and house slaw.", qty: 0 },
+      { id: 11, name: "Chili Garlic Hakka Bowl", category: "Main Course", diet: "veg", price: 289, img: "https://lh3.googleusercontent.com/aida/ALJJyrDFFhmuMD4BFWoFMi6MsZnDZGVxkjHgqtNI9o7-R3uxmSVjvld36sM9gb9fEwlegXYyUoNParF-vENbNACAnInXQJe8nDJYV-q3-_xoNF6PvWBnD2OI3YJ7TLPeWHPvh1Kr4mP4SYvSHnjqIPbItvADRJ4FpXhlnssxJojYJ4Sl3mlhFGH9qoN92dxq6Le73aRZdkqK2sdzhogM-du7dmvh7SLND-E7WhouKoz3zF5kElV-iwEP", desc: "Wok-tossed noodles with crisp bell peppers, roasted garlic, and soy.", qty: 0 },
+      { id: 12, name: "Brownie & Nutella Crepe", category: "Desserts", diet: "veg", price: 329, img: "https://lh3.googleusercontent.com/aida/ALJJyrDwdmJiyYhCRi0khjmyPTkLqZhEPFBbkCXPvr4uAhY8QHNURSLKy7nX98oFAOdwTMw7mQrfhSb41NRcVyVNuCLYllOMTCgq3tsy_rcELmUO7NRStM-8i_gMWGD_HduecshaZPT6Z8pJE_SalFjohgOKtgjMcfWmEJS37S2shaCrb3TvZn9iBKS4GJRFFrH2RcFmaXJSFyvBvb5SOAVCAZ6Y8DmHOgs_93bdfTmf4Ek6SBg6p91B4Uato0zx3cfYL70PGFWY6A", desc: "Warm French crepe folded with fudgy brownie pieces and Nutella drizzle.", qty: 0 }
+    ];
+
+    let activeCat = "All Items";
+    let activeDiet = "all";
+    let searchQuery = "";
+
+    const grid = document.getElementById("menu-grid");
+    const bagBadge = document.getElementById("menu-bag-count");
+
+    function updateBagCount() {
+      const total = MENU_ITEMS.reduce((sum, item) => sum + item.qty, 0);
+      bagBadge.textContent = String(total);
+    }
+
+    function renderMenu() {
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCat === "All Items" || item.category === activeCat;
+        const matchDiet = activeDiet === "all" || item.diet === activeDiet;
+        const matchSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || item.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchDiet && matchSearch;
+      });
+
+      grid.innerHTML = filtered.map(item => `
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-md">
+          <div>
+            <img src="${item.img}" alt="${item.name}" class="w-full h-48 object-cover mb-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="inline-flex items-center justify-center w-4 h-4 border ${item.diet === 'veg' ? 'border-veg' : 'border-non-veg'} rounded-xs shrink-0">
+                  <span class="w-2 h-2 rounded-full ${item.diet === 'veg' ? 'bg-veg' : 'bg-non-veg'}"></span>
+                </span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">${item.name}</h2>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹${item.price}*</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">${item.desc}</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant uppercase">${item.category}</span>
+            ${item.qty === 0
+              ? `<button type="button" onclick="changeQty(${item.id}, 1)" class="bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors">Add to Bag</button>`
+              : `<div class="inline-flex items-center border border-primary rounded-sm">
+                   <button type="button" onclick="changeQty(${item.id}, -1)" class="px-gutter-sm py-1 text-primary font-label text-label-lg">−</button>
+                   <span class="px-gutter-sm font-label text-label-lg text-on-surface tabular-nums">${item.qty}</span>
+                   <button type="button" onclick="changeQty(${item.id}, 1)" class="px-gutter-sm py-1 text-primary font-label text-label-lg">+</button>
+                 </div>`
+            }
+          </footer>
+        </article>
+      `).join("");
+      updateBagCount();
+    }
+
+    window.changeQty = function (id, delta) {
+      const item = MENU_ITEMS.find(i => i.id === id);
+      if (item) {
+        item.qty = Math.max(0, item.qty + delta);
+        renderMenu();
+      }
+    };
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll(".cat-btn").forEach(b => {
+          b.className = b === btn
+            ? "cat-btn bg-secondary text-on-secondary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg whitespace-nowrap"
+            : "cat-btn bg-surface-container-low text-on-surface border border-outline-variant px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-surface-container whitespace-nowrap";
+        });
+        renderMenu();
+      });
+    });
+
+    document.querySelectorAll(".diet-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeDiet = btn.dataset.diet;
+        document.querySelectorAll(".diet-btn").forEach(b => {
+          b.className = b === btn
+            ? "diet-btn bg-primary text-on-primary px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg"
+            : "diet-btn text-on-surface px-gutter-md py-gutter-xs rounded-xs font-label text-label-lg hover:bg-surface-container";
+        });
+        renderMenu();
+      });
+    });
+
+    document.getElementById("menu-search").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    renderMenu();
+  </script>
+
+
+</body></html>

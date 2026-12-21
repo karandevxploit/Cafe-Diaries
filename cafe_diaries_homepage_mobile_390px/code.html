@@ -1,0 +1,387 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Diaries — Mobile Homepage</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- COMPACT MOBILE NAVIGATION -->
+  <header class="sticky top-0 z-40 px-page-margin-mobile pt-gutter-sm">
+    <nav aria-label="Mobile navigation" class="bg-surface border border-outline-variant rounded-sm px-gutter-md py-gutter-sm shadow-sm flex items-center justify-between gap-gutter-sm">
+      <button type="button" id="mobile-menu-toggle" aria-label="Open menu" class="inline-flex items-center justify-center w-9 h-9 text-secondary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+      </button>
+
+      <a href="#home" class="flex flex-col items-center">
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-secondary leading-none">Cafe Diaries</span>
+        <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary leading-none">Amar Colony</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-outline-variant bg-surface-container-low text-secondary">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+          <span id="mobile-bag-count" data-design-text-token="label-sm" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Collapsible Mobile Drawer Links -->
+    <div id="mobile-nav-links" hidden class="mt-gutter-xs bg-surface border border-outline-variant rounded-sm p-gutter-md shadow-md flex flex-col gap-gutter-sm">
+      <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-primary">Home</a>
+      <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">Our Menu</a>
+      <a href="#our-story" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">Our Story</a>
+      <a href="#visit-us" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">Visit Us</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- RESPONSIVE CINEMATIC HERO -->
+    <section class="px-page-margin-mobile pt-gutter-lg pb-section-sm flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Chapter 01 — The Good Times</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Every Bite Has a Story.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          From your first sip of coffee to your last bite of dessert, discover a little chapter of happiness at Cafe Diaries.
+        </p>
+      </div>
+
+      <!-- Mobile Layered Coffee & Food Composition -->
+      <div class="relative h-72 w-full">
+        <figure data-layer="vintage-diary" class="absolute top-2 left-0 w-44 bg-surface-container-lowest p-gutter-xs border border-outline-variant shadow-sm -rotate-3 z-10">
+          <img src="images/image_1.png" alt="Vintage diary" class="w-full h-28 object-cover">
+        </figure>
+        <figure data-layer="pasta-plate" class="absolute top-0 right-0 w-48 bg-surface-container-lowest p-gutter-xs border border-outline-variant shadow-md rotate-2 z-20">
+          <img src="images/image_2.png" alt="Creamy pasta" class="w-full h-32 object-cover">
+        </figure>
+        <figure data-layer="coffee-cup" class="absolute bottom-4 left-20 w-36 h-36 rounded-full bg-surface-container-lowest p-1 border border-outline-variant shadow-lg z-30 overflow-hidden">
+          <img src="images/image_3.png" alt="Cappuccino latte art" class="w-full h-full object-cover rounded-full">
+        </figure>
+        <div class="absolute bottom-0 right-2 bg-surface-container-low border border-outline-variant px-gutter-sm py-gutter-xs -rotate-2 z-40">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">“Life happens. Coffee helps.”</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-md py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider text-center">
+          <span data-design-text-token="label-lg">Explore Menu</span>
+        </a>
+        <a href="#visit-us" class="inline-flex items-center justify-center border border-secondary text-secondary px-gutter-md py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider text-center">
+          <span data-design-text-token="label-lg">Visit Café</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- CAFÉ HIGHLIGHTS -->
+    <section class="border-y border-outline-variant bg-surface-container-low px-page-margin-mobile py-gutter-md">
+      <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-sm">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">skillet</span>Freshly Prepared Food</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">coffee</span>Coffee &amp; Conversations</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">chair</span>Cozy Dining</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">menu_book</span>Books &amp; Board Games</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">takeout_dining</span>Takeaway &amp; Delivery</span>
+      </div>
+    </section>
+
+    <!-- SWIPEABLE FOOD CATEGORIES -->
+    <section class="py-section-sm">
+      <div class="px-page-margin-mobile mb-gutter-md">
+        <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block">Chapter 02</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Something Delicious on Every Page.</h2>
+      </div>
+      <div class="flex overflow-x-auto no-scrollbar gap-gutter-md px-page-margin-mobile pb-gutter-xs">
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_3.png" alt="Coffee" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">01 · Brews</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Coffee</span>
+        </a>
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_4.png" alt="Pasta and Pizza" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">02 · Italian</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Pasta &amp; Pizza</span>
+        </a>
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_5.png" alt="Burgers" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">03 · Burgers</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sandwiches</span>
+        </a>
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_6.png" alt="Starters" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">04 · Snacks</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Starters</span>
+        </a>
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_7.png" alt="Mains" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">05 · Mains</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Continental</span>
+        </a>
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_8.png" alt="Chinese" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">06 · Wok</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Chinese</span>
+        </a>
+        <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="shrink-0 w-28 flex flex-col items-center text-center gap-gutter-xs">
+          <img src="images/image_9.png" alt="Desserts" class="w-24 h-24 rounded-full object-cover border border-outline-variant">
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">07 · Sweet</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Desserts</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SIGNATURE DISHES -->
+    <section class="bg-surface-container-low border-y border-outline-variant px-page-margin-mobile py-section-sm">
+      <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block">Chapter 03 — Reader Favorites</span>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface mb-gutter-xs">The Pages Everyone Loves.</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mb-gutter-lg">Discover some of our favorite flavors, made for every kind of craving.</p>
+
+      <div class="flex flex-col gap-gutter-md">
+        <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col gap-gutter-sm">
+          <img src="images/image_10.png" alt="Pink Sauce Pasta" class="w-full h-44 object-cover">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pink Sauce Pasta</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹349*</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Velvety tomato-cream reduction with herbs and garlic bread.</p>
+          <button type="button" class="add-to-bag-btn w-full bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">Add to Bag</button>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col gap-gutter-sm">
+          <img src="images/image_11.png" alt="Baked Mac and Cheese" class="w-full h-44 object-cover">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Baked Mac &amp; Cheese</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹369*</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Three-cheese macaroni baked under a golden herb crust.</p>
+          <button type="button" class="add-to-bag-btn w-full bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">Add to Bag</button>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col gap-gutter-sm">
+          <img src="images/image_12.png" alt="Nutella Frappe" class="w-full h-44 object-cover">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Nutella Frappe</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹279*</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Chilled espresso and hazelnut chocolate spun with cream.</p>
+          <button type="button" class="add-to-bag-btn w-full bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">Add to Bag</button>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col gap-gutter-sm">
+          <img src="images/image_9.png" alt="Brownie and Nutella Crepe" class="w-full h-44 object-cover">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Brownie &amp; Nutella Crepe</h3>
+            </div>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹329*</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Warm French crepe folded with fudgy brownie pieces.</p>
+          <button type="button" class="add-to-bag-btn w-full bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">Add to Bag</button>
+        </article>
+      </div>
+
+      <a href="../complete-food-menu-mobile/CompleteFoodMenuMobile.html" class="mt-gutter-lg w-full inline-flex items-center justify-center gap-gutter-xs border border-secondary text-secondary py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider">
+        <span data-design-text-token="label-lg">View Full Menu</span>
+        <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+
+    <!-- OUR STORY & EXPERIENCE -->
+    <section id="our-story" class="px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Chapter 04 — Our Story</span>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">A Little Café. A Lot of Memories.</h2>
+      <img src="images/image_13.png" alt="Barista pouring latte art" class="w-full h-56 object-cover border border-outline-variant">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+        Cafe Diaries is a place for good food, meaningful conversations and everyday moments worth remembering. Whether you&#39;re catching up with friends or enjoying a quiet cup of coffee, there&#39;s always another chapter waiting to be written.
+      </p>
+      <p data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">“Some moments deserve their own page.”</p>
+    </section>
+
+    <!-- VISIT US -->
+    <section id="visit-us" class="bg-surface-container-low border-t border-outline-variant px-page-margin-mobile py-section-sm flex flex-col gap-gutter-md">
+      <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Chapter 05 — Visit Us</span>
+      <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Your Next Chapter Starts Here.</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+        First &amp; Second Floor, C 32, Block C, Amar Colony Market, New Delhi 110024<br>
+        Open 12:00 PM – 1:00 AM · +91 9953906393
+      </p>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="https://maps.google.com/?q=C+32+Block+C+Amar+Colony+Market+New+Delhi+110024" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary py-gutter-sm rounded-sm font-label text-label-lg">Get Directions</a>
+        <a href="https://wa.me/919953906393" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs border border-secondary text-secondary py-gutter-sm rounded-sm font-label text-label-lg">WhatsApp Us</a>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-secondary text-on-secondary px-page-margin-mobile py-gutter-xl flex flex-col gap-gutter-md">
+      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-secondary">Cafe Diaries</span>
+      <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-accent">Every Bite Has a Story.</span>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary opacity-85">teamcafediaries@gmail.com · +91 9953906393</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary opacity-70">*Reference prices &amp; hours. Orders confirmed via WhatsApp.</p>
+    </footer>
+  </main>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/919953906393" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-20 right-4 z-40 w-12 h-12 rounded-full bg-veg text-on-error shadow-lg flex items-center justify-center">
+    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chat</span>
+  </a>
+
+  <!-- STICKY MOBILE SHOPPING BAG BAR -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-secondary text-on-secondary px-page-margin-mobile py-gutter-sm border-t border-outline flex items-center justify-between">
+    <div>
+      <p data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums"><span id="sticky-count">2</span> Items · ₹628</p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-accent">Ready for WhatsApp order</p>
+    </div>
+    <a href="../shopping-bag-mobile/ShoppingBagMobile.html" class="bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">
+      View Bag
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const toggle = document.getElementById('mobile-menu-toggle');
+      const links = document.getElementById('mobile-nav-links');
+      toggle.addEventListener('click', () => { links.hidden = !links.hidden; });
+
+      let count = 2;
+      const badge = document.getElementById('mobile-bag-count');
+      const stickyCount = document.getElementById('sticky-count');
+      document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          count += 1;
+          badge.textContent = String(count);
+          stickyCount.textContent = String(count);
+          btn.textContent = 'Added';
+          setTimeout(() => { btn.textContent = 'Add to Bag'; }, 900);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

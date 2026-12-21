@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Delicious Picks — Cafe Diaries Shopping Bag</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- DIMMED MENU BACKDROP -->
+  <div aria-hidden="true" class="min-h-[1024px] px-page-margin-desktop py-gutter-xl opacity-35 pointer-events-none select-none" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="max-w-7xl mx-auto flex items-center justify-between border-b border-outline-variant pb-gutter-lg">
+      <span class="font-headline text-headline-lg text-secondary">Cafe Diaries — The Delicious Chapters</span>
+      <span class="font-handwritten text-handwritten-lg text-primary">Every Bite Has a Story.</span>
+    </div>
+    <div class="max-w-7xl mx-auto grid grid-cols-3 gap-gutter-lg pt-gutter-xl">
+      <div class="h-64 bg-surface-container border border-outline-variant"></div>
+      <div class="h-64 bg-surface-container border border-outline-variant"></div>
+      <div class="h-64 bg-surface-container border border-outline-variant"></div>
+    </div>
+  </div>
+
+  <!-- BACKDROP SCRIM -->
+  <div class="fixed inset-0 bg-secondary bg-opacity-50 z-40"></div>
+
+  <!-- RIGHT-SLIDE SHOPPING BAG DRAWER -->
+  <aside data-component-id="drawer-left" data-component-type="drawer" data-component-variant="right" aria-label="Shopping Bag" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-lg bg-surface text-on-surface border-l border-outline-variant shadow-2xl flex flex-col justify-between">
+    <!-- Header -->
+    <header class="px-gutter-xl py-gutter-lg border-b border-outline-variant flex items-center justify-between">
+      <div>
+        <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block">Your Order Diary</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Your Delicious Picks.</h1>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="toggle-empty-btn" class="px-gutter-sm py-1 border border-outline-variant rounded-xs font-label text-label-sm text-on-surface-variant hover:bg-surface-container">
+          Preview Empty
+        </button>
+        <a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" aria-label="Close bag" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Filled Bag Items -->
+    <div id="bag-items-view" class="flex-1 overflow-y-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-md"></div>
+
+    <!-- Empty Bag State -->
+    <div id="bag-empty-view" hidden class="flex-1 px-gutter-xl py-section-lg flex flex-col items-center justify-center text-center gap-gutter-md">
+      <div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">menu_book</span>
+      </div>
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Your diary page is still blank.</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-xs">
+        Add freshly brewed coffee, creamy pasta, or warm crepes from our menu to start your order.
+      </p>
+      <a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" class="bg-primary text-on-primary px-gutter-xl py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider">
+        Explore Our Menu
+      </a>
+    </div>
+
+    <!-- Totals & Actions Footer -->
+    <footer id="bag-footer" class="px-gutter-xl py-gutter-lg bg-surface-container-low border-t border-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Subtotal</span>
+          <span id="bag-subtotal" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹628</span>
+        </div>
+        <div class="flex justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Configured Delivery Charges</span>
+          <span id="bag-delivery" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹40</span>
+        </div>
+        <div class="flex justify-between">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Applicable Taxes (5%)</span>
+          <span id="bag-tax" data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">₹31</span>
+        </div>
+        <div class="flex justify-between pt-gutter-sm border-t border-outline-variant">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Total Amount</span>
+          <span id="bag-total" data-design-text-token="title-md" class="font-body text-title-md text-primary tabular-nums">₹699</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" class="inline-flex items-center justify-center border border-secondary text-secondary py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary hover:text-on-secondary transition-colors">
+          Continue Exploring
+        </a>
+        <a href="../checkout-desktop/CheckoutDesktop.html" class="inline-flex items-center justify-center bg-primary text-on-primary py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors">
+          Proceed to Checkout
+        </a>
+      </div>
+    </footer>
+  </aside>
+
+  <script data-stitch-original-script="26d71de4e3d992d6===../../images/dish_pink_sauce_pasta.jpg|||70f77ae598141627===../../images/dish_nutella_frappe.jpg">
+    const BAG = [
+      { id: 1, name: "Pink Sauce Pasta", price: 349, qty: 1, img: "https://lh3.googleusercontent.com/aida/ALJJyrCROa_SPGs7PIs2YnuF41vvjyCcA6dZQn3RAGxZcfNqLA1cIEiJRJZyOYa26Ux4mrLkEKlh57SVwTzyGwuTh-JKEBn9EaeBoLrV5XrUJKa33ihlj4Zoj7RvBlt-HCycIxPk1M96mI4qH6UqnERIciFT0PY6Cay-IW9efEZ32_p-006CUwXhnGwiiDAnTQzCYaEpm3riivZp5Pvzey2Q3hzxpAU5aJ0TWaGucOYrvVfqyjZzUh1HGa39AcfxUBxkVpg" },
+      { id: 2, name: "Nutella Frappe", price: 279, qty: 1, img: "https://lh3.googleusercontent.com/aida/ALJJyrCGMcmJEW7a9snaK5Gr_I3XlZlrO0F4OYVW8dzruPPBbUaXJx-Kbj358mPegAumVytSE2MvgqKGA6kTsKzmQMshjCPEfR7VjnkTABYDbd1XP8V4Ze04Wpy8lTbpXDlvlzUcMGDlUlLfkkoF-q-23bfZMOmwREZJVMH4k5Ax9x6CBxv-b6bBP3Qkk_36HPKxPuAK25iWjE2lFNttHbYHdWLCFoLymqo_fwi6iVxcWwU2tJQL1yxwWdgI8FEnCCaL" }
+    ];
+    let forceEmpty = false;
+
+    function renderBag() {
+      const itemsView = document.getElementById("bag-items-view");
+      const emptyView = document.getElementById("bag-empty-view");
+      const footer = document.getElementById("bag-footer");
+
+      if (forceEmpty || BAG.length === 0) {
+        itemsView.hidden = true;
+        emptyView.hidden = false;
+        footer.hidden = true;
+        return;
+      }
+
+      itemsView.hidden = false;
+      emptyView.hidden = true;
+      footer.hidden = false;
+
+      itemsView.innerHTML = BAG.map((item, idx) => `
+        <article class="flex gap-gutter-md pb-gutter-md border-b border-outline-variant items-center">
+          <img src="${item.img}" alt="${item.name}" class="w-20 h-20 object-cover border border-outline-variant shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">${item.name}</h2>
+              <button type="button" onclick="removeItem(${idx})" aria-label="Remove ${item.name}" class="text-on-surface-variant hover:text-error">
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">delete</span>
+              </button>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">₹${item.price} each</p>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <div class="inline-flex items-center border border-outline-variant rounded-sm bg-surface-container-lowest">
+                <button type="button" onclick="updateItem(${idx}, -1)" class="px-gutter-sm py-0.5 text-secondary font-label text-label-lg">−</button>
+                <span class="px-gutter-sm font-label text-label-lg tabular-nums">${item.qty}</span>
+                <button type="button" onclick="updateItem(${idx}, 1)" class="px-gutter-sm py-0.5 text-secondary font-label text-label-lg">+</button>
+              </div>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹${item.price * item.qty}</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      const subtotal = BAG.reduce((s, i) => s + i.price * i.qty, 0);
+      const delivery = 40;
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + delivery + tax;
+
+      document.getElementById("bag-subtotal").textContent = "₹" + subtotal;
+      document.getElementById("bag-delivery").textContent = "₹" + delivery;
+      document.getElementById("bag-tax").textContent = "₹" + tax;
+      document.getElementById("bag-total").textContent = "₹" + total;
+    }
+
+    window.updateItem = function (idx, d) {
+      BAG[idx].qty += d;
+      if (BAG[idx].qty <= 0) BAG.splice(idx, 1);
+      renderBag();
+    };
+
+    window.removeItem = function (idx) {
+      BAG.splice(idx, 1);
+      renderBag();
+    };
+
+    document.getElementById("toggle-empty-btn").addEventListener("click", (e) => {
+      forceEmpty = !forceEmpty;
+      e.target.textContent = forceEmpty ? "Show Items" : "Preview Empty";
+      renderBag();
+    });
+
+    renderBag();
+  </script>
+
+
+</body></html>

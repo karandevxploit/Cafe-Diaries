@@ -1,0 +1,839 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cafe Diaries — Every Bite Has a Story.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F8F1E7',
+        'vintage-burgundy': '#702D3B',
+        'espresso-brown': '#3D261C',
+        'caramel-gold': '#C49A6C',
+        'soft-sand': '#E8D8C4',
+        'dark-ink': '#292421',
+        'primary': '#702D3B',
+        'on-primary': '#F8F1E7',
+        'primary-container': '#FFECEE',
+        'on-primary-container': '#3C0515',
+        'secondary': '#3D261C',
+        'on-secondary': '#F8F1E7',
+        'secondary-container': '#E8D8C4',
+        'on-secondary-container': '#2B160D',
+        'accent': '#C49A6C',
+        'on-accent': '#2B1700',
+        'surface': '#F8F1E7',
+        'surface-container-lowest': '#FFFBFF',
+        'surface-container-low': '#F7F0E6',
+        'surface-container': '#E8D8C4',
+        'surface-container-high': '#DDD0BE',
+        'on-surface': '#292421',
+        'on-surface-variant': '#5B4135',
+        'outline': '#907063',
+        'outline-variant': '#D5C5B4',
+        'veg': '#2E6F40',
+        'non-veg': '#9E2A2B',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-desktop': '64px',
+        'page-margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'handwritten': ['"Caveat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'handwritten-lg': ['28px', { lineHeight: '32px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'handwritten-md': ['22px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'handwritten-sm': ['18px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '220ms',
+        'page-reveal': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+        'page-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'drawer-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'page-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .paper-grain {
+      background-image: radial-gradient(rgba(61, 38, 28, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .coffee-ring {
+      background: radial-gradient(circle, transparent 58%, rgba(196, 154, 108, 0.14) 61%, rgba(196, 154, 108, 0.05) 66%, transparent 70%);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] paper-grain" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- SECTION A: PREMIUM FLOATING NAVIGATION -->
+  <header class="sticky top-0 z-40 px-gutter-md lg:px-page-margin-desktop pt-gutter-md">
+    <nav aria-label="Primary navigation" class="max-w-7xl mx-auto bg-surface border border-outline-variant rounded-sm px-gutter-md lg:px-gutter-xl py-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-md">
+      <a href="#home" class="flex items-baseline gap-gutter-sm group shrink-0">
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-secondary tracking-tight">Cafe Diaries</span>
+        <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Amar Colony</span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-gutter-xl">
+        <li><a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b border-primary pb-1">Home</a></li>
+        <li><a href="#menu-categories" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">Our Menu</a></li>
+        <li><a href="#our-story" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">Our Story</a></li>
+        <li><a href="#visit-us" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">Visit Us</a></li>
+      </ul>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button type="button" id="nav-bag-btn" aria-label="Open shopping bag" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full border border-outline-variant bg-surface-container-low text-secondary hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span id="bag-count-badge" data-design-text-token="label-sm" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary text-on-primary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+        </button>
+        <a href="#signature-dishes" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-lg py-gutter-sm rounded-sm font-label text-label-lg uppercase tracking-wider whitespace-nowrap hover:bg-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Order Now</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="home">
+    <!-- SECTION B: CINEMATIC HERO -->
+    <section class="relative max-w-7xl mx-auto px-gutter-md lg:px-page-margin-desktop pt-section-sm pb-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy Column -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg relative z-20">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-px bg-accent"></span>
+            <span data-design-text-token="handwritten-lg" class="font-handwritten text-handwritten-lg text-primary">Chapter 01 — The Good Times</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-on-surface text-balance">
+            Every Bite Has a Story.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+            From your first sip of coffee to your last bite of dessert, discover a little chapter of happiness at Cafe Diaries.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <a href="#signature-dishes" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary px-gutter-xl py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider whitespace-nowrap hover:bg-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Explore Our Menu</span>
+            </a>
+            <a href="#visit-us" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-transparent text-secondary border border-secondary px-gutter-xl py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider whitespace-nowrap hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Visit Our Café</span>
+            </a>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline-variant flex items-center gap-gutter-lg">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Amar Colony Market</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">12:00 PM – 1:00 AM · New Delhi</p>
+            </div>
+            <span class="h-8 w-px bg-outline-variant"></span>
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Direct Ordering</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">WhatsApp +91 9953906393</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Layered Editorial Composition (Animation-Ready Separate Layers) -->
+        <div class="col-span-7 relative min-h-[540px]" aria-label="Editorial coffee, pasta, dessert, and vintage diary composition">
+          <!-- Layer 0: Subtle Coffee Stain Ring & Linen Napkin Texture -->
+          <div data-layer="coffee-stain" class="coffee-ring absolute -top-6 right-12 w-72 h-72 rounded-full pointer-events-none z-0"></div>
+          <div data-layer="linen-napkin" class="absolute bottom-6 left-10 w-80 h-64 bg-surface-container border border-outline-variant rounded-xs rotate-2 pointer-events-none z-0"></div>
+
+          <!-- Layer 1: Partially Opened Vintage Diary -->
+          <figure data-layer="vintage-diary" class="absolute top-12 left-4 w-72 bg-surface-container-lowest p-gutter-sm border border-outline-variant shadow-md -rotate-3 z-10">
+            <img src="images/image_1.png" alt="Partially opened vintage linen diary with brass pen" class="w-full h-48 object-cover">
+            <figcaption class="pt-gutter-xs flex items-center justify-between">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Page 01 · Morning notes</span>
+            </figcaption>
+          </figure>
+
+          <!-- Layer 2: Creamy Pasta Plate -->
+          <figure data-layer="pasta-plate" class="absolute top-0 right-4 w-80 bg-surface-container-lowest p-gutter-sm border border-outline-variant shadow-lg rotate-2 z-20">
+            <img src="images/image_2.png" alt="Plate of creamy pink sauce pasta with fresh basil" class="w-full h-56 object-cover">
+          </figure>
+
+          <!-- Layer 3: Ceramic Cappuccino Cup with Latte Art -->
+          <figure data-layer="coffee-cup" class="absolute bottom-8 left-40 w-60 h-60 rounded-full bg-surface-container-lowest p-gutter-xs border border-outline-variant shadow-xl z-30 overflow-hidden">
+            <img src="images/image_3.png" alt="Large ceramic cappuccino cup with rosetta latte art" class="w-full h-full object-cover rounded-full">
+          </figure>
+
+          <!-- Layer 4: Subtle Steam Accent (Animation-Ready) -->
+          <div data-layer="steam" class="absolute bottom-64 left-64 flex gap-gutter-sm opacity-60 pointer-events-none z-30" aria-hidden="true">
+            <svg width="48" height="64" viewBox="0 0 48 64" fill="none">
+              <path d="M14 58C10 44 22 36 16 20C12 10 18 4 18 4" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M30 58C26 42 38 34 32 18C28 8 34 2 34 2" stroke="#C49A6C" stroke-width="1.5" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <!-- Layer 5: Small Chocolate Dessert -->
+          <figure data-layer="dessert" class="absolute bottom-4 right-0 w-48 bg-surface-container-lowest p-gutter-xs border border-outline-variant shadow-lg -rotate-2 z-30">
+            <img src="images/image_4.png" alt="Rich dark chocolate dessert tart" class="w-full h-36 object-cover">
+          </figure>
+
+          <!-- Layer 6: Scattered Coffee Beans (Animation-Ready SVG Layer) -->
+          <div data-layer="coffee-beans" class="absolute top-6 left-72 pointer-events-none z-30" aria-hidden="true">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <ellipse cx="18" cy="20" rx="7" ry="10" transform="rotate(-25 18 20)" fill="#3D261C"></ellipse>
+              <path d="M15 12C18 18 17 24 21 28" stroke="#C49A6C" stroke-width="1.2"></path>
+              <ellipse cx="44" cy="40" rx="6" ry="9" transform="rotate(30 44 40)" fill="#3D261C"></ellipse>
+              <path d="M46 33C43 38 44 43 41 47" stroke="#C49A6C" stroke-width="1.2"></path>
+            </svg>
+          </div>
+
+          <!-- Handwritten Margin Note -->
+          <div class="absolute bottom-0 left-6 bg-surface-container-low border border-outline-variant px-gutter-md py-gutter-xs shadow-sm -rotate-2 z-40">
+            <span data-design-text-token="handwritten-lg" class="font-handwritten text-handwritten-lg text-primary">“Life happens. Coffee helps.”</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: CAFÉ HIGHLIGHTS -->
+    <section aria-label="Café highlights" class="border-y border-outline-variant bg-surface-container-low">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop py-gutter-lg grid grid-cols-5 gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">skillet</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Freshly Prepared Food</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">coffee</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Coffee &amp; Conversations</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">chair</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Cozy Dining</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">menu_book</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Books &amp; Board Games</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-primary text-title-md" aria-hidden="true">takeout_dining</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Takeaway &amp; Delivery</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION D: EXPLORE OUR MENU -->
+    <section id="menu-categories" class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg">
+      <div class="flex items-end justify-between gap-gutter-lg mb-gutter-xl">
+        <div>
+          <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block mb-gutter-xs">Chapter 02 — Table of Contents</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">Something Delicious on Every Page.</h2>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-sm text-pretty">
+          Select a chapter below to jump directly to your craving in our full digital diary menu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-7 gap-gutter-md">
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_3.png" alt="Coffee and Beverages" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">01 · Brews</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Coffee &amp; Beverages</h3>
+        </a>
+
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_5.png" alt="Pasta and Pizza" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">02 · Italian</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pasta &amp; Pizza</h3>
+        </a>
+
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_6.png" alt="Burgers and Sandwiches" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">03 · Handhelds</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Burgers &amp; Sandwiches</h3>
+        </a>
+
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_7.png" alt="Starters and Snacks" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">04 · Small Plates</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Starters &amp; Snacks</h3>
+        </a>
+
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_8.png" alt="Continental Mains" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">05 · Comfort</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Continental Mains</h3>
+        </a>
+
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_9.png" alt="Chinese" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">06 · Wok</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Chinese</h3>
+        </a>
+
+        <a href="#signature-dishes" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-sm rounded-sm hover:bg-surface-container transition-colors duration-state-change">
+          <div class="w-32 h-32 rounded-full border border-outline-variant p-1 bg-surface-container-lowest overflow-hidden">
+            <img src="images/image_10.png" alt="Desserts" class="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform duration-state-change">
+          </div>
+          <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">07 · Sweet Finale</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Desserts</h3>
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION E: SIGNATURE DISHES (ASYMMETRICAL MAGAZINE LAYOUT) -->
+    <section id="signature-dishes" class="bg-surface-container-low border-y border-outline-variant py-section-lg">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop">
+        <div class="flex items-end justify-between gap-gutter-lg mb-gutter-xl">
+          <div>
+            <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block mb-gutter-xs">Chapter 03 — Reader Favorites</span>
+            <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">The Pages Everyone Loves.</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant mt-gutter-sm max-w-prose">
+              Discover some of our favorite flavors, made for every kind of craving.
+            </p>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">*Editable reference prices in INR</span>
+        </div>
+
+        <!-- Asymmetrical Feature Row 1 (7 / 5 split) -->
+        <div class="grid grid-cols-12 gap-gutter-xl mb-gutter-xl items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-7 bg-surface-container-lowest border border-outline-variant p-gutter-lg rounded-xs flex flex-col justify-between gap-gutter-md">
+            <div class="grid grid-cols-12 gap-gutter-lg items-center">
+              <div class="col-span-7 overflow-hidden">
+                <img src="images/image_11.png" alt="Pink Sauce Pasta" class="w-full h-72 object-cover">
+              </div>
+              <div class="col-span-5 flex flex-col gap-gutter-sm">
+                <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Most ordered</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Pink Sauce Pasta</h3>
+                </div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Penne tossed in velvety tomato-cream sauce with roasted garlic, herbs, and parmesan.</p>
+                <div class="pt-gutter-md flex items-center justify-between border-t border-outline-variant mt-gutter-sm">
+                  <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface tabular-nums">₹349*</span>
+                  <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Add to Bag</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="col-span-5 bg-surface-container-lowest border border-outline-variant p-gutter-lg rounded-xs flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_12.png" alt="Baked Mac and Cheese" class="w-full h-52 object-cover mb-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Baked Mac &amp; Cheese</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹369*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Comforting three-cheese macaroni baked under a golden herb crust.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Oven-fresh comfort</span>
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Asymmetrical Row 2 (3-column varied rhythm) -->
+        <div class="grid grid-cols-3 gap-gutter-lg mb-gutter-xl items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_7.png" alt="Cigar Rolls" class="w-full h-48 object-cover mb-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cigar Rolls</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹249*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Crisp golden rolls stuffed with spiced veggies and cheese, served with house dip.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Table starter</span>
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_13.png" alt="Truffle Chocolate Shake" class="w-full h-48 object-cover mb-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Truffle Chocolate Shake</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹269*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Thick dark chocolate truffle blended silky smooth with cocoa shavings.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Rich &amp; velvety</span>
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_14.png" alt="Nutella Frappe" class="w-full h-48 object-cover mb-gutter-md">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Nutella Frappe</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹279*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Chilled espresso and hazelnut chocolate spun with crushed ice and cream.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Chilled favorite</span>
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Asymmetrical Row 3 (4 dishes in editorial 4-col grid) -->
+        <div class="grid grid-cols-4 gap-gutter-lg mb-gutter-xl items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <img src="images/image_8.png" alt="Grilled Cottage Steak" class="w-full h-40 object-cover mb-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs shrink-0" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Grilled Cottage Steak</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹419*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Herb-marinated paneer steak with mashed potatoes and pepper jus.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end">
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <img src="images/image_15.png" alt="Peri Peri Fries" class="w-full h-40 object-cover mb-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs shrink-0" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Peri Peri Fries</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹199*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Hand-cut crispy fries dusted in smoky peri peri spice with garlic aioli.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end">
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <img src="images/image_10.png" alt="Brownie and Nutella Crepe" class="w-full h-40 object-cover mb-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs shrink-0" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Brownie &amp; Nutella Crepe</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹329*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Warm French crepe folded with fudgy brownie pieces and Nutella drizzle.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end">
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant p-gutter-md rounded-xs flex flex-col justify-between gap-gutter-sm">
+            <div>
+              <img src="images/image_16.png" alt="Cold Brew Coffee" class="w-full h-40 object-cover mb-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="inline-flex items-center justify-center w-4 h-4 border border-veg rounded-xs shrink-0" aria-label="Vegetarian"><span class="w-2 h-2 rounded-full bg-veg"></span></span>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cold Brew Coffee</h3>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">₹219*</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Slow-steeped 18-hour single-origin brew served crisp over clear ice.</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-end">
+              <button type="button" class="add-to-bag-btn inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Add to Bag</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+
+        <div class="flex justify-center">
+          <a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm bg-transparent text-secondary border border-secondary px-gutter-xl py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">View Full Menu</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F: THE CAFÉ EXPERIENCE -->
+    <section class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg">
+      <div class="grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Chapter 04 — The Atmosphere</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">More Than Just a Café.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Settle into sunlit corners made for unhurried coffee with friends, casual dates, stacks of books, and classic board games.
+          </p>
+          <p data-design-text-token="handwritten-lg" class="font-handwritten text-handwritten-lg text-primary pt-gutter-sm">
+            “Some moments deserve their own page.”
+          </p>
+          <ul class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">check</span>Cozy café interiors</li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">check</span>Coffee with friends</li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">check</span>Books &amp; board games</li>
+            <li data-design-text-token="body-md" class="font-body text-body-md text-on-surface flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-primary text-body-lg" aria-hidden="true">check</span>Comfortable dining</li>
+          </ul>
+        </div>
+
+        <div class="col-span-7 grid grid-cols-12 gap-gutter-md items-start">
+          <figure class="col-span-7 bg-surface-container-lowest border border-outline-variant p-gutter-sm shadow-md">
+            <img src="images/image_17.png" alt="Sunlit café interior mood with wooden tables and bookshelves" class="w-full h-80 object-cover">
+            <figcaption class="pt-gutter-xs">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Warm corners &amp; afternoon light (atmospheric inspiration)</span>
+            </figcaption>
+          </figure>
+          <figure class="col-span-5 bg-surface-container-lowest border border-outline-variant p-gutter-sm shadow-md mt-gutter-xl">
+            <img src="images/image_18.png" alt="Two ceramic lattes beside an open book and chess board" class="w-full h-64 object-cover">
+            <figcaption class="pt-gutter-xs">
+              <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">Books, chess &amp; second cups</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION G: OUR SERVICES -->
+    <section class="bg-surface-container-low border-y border-outline-variant py-section-lg">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop">
+        <div class="mb-gutter-xl">
+          <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block mb-gutter-xs">Chapter 05 — Ways to Enjoy</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Good Food, Wherever You Are.</h2>
+        </div>
+
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_17.png" alt="Dine-in experience" class="w-full h-56 object-cover mb-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-primary">DINE-IN</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-xs">At Our Table</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Enjoy your favorite food and coffee in a comfortable café setting.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_19.png" alt="Takeaway café bag and coffee cup" class="w-full h-56 object-cover mb-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-primary">TAKEAWAY</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-xs">Ready to Collect</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Choose your favorite dishes and collect your order directly from Amar Colony.</p>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div>
+              <img src="images/image_11.png" alt="Home delivery via WhatsApp" class="w-full h-56 object-cover mb-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-widest text-primary">HOME DELIVERY</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface mt-gutter-xs">Delivered to Your Door</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-gutter-xs">Order from our menu and share your delivery details directly through WhatsApp.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION H: OUR STORY -->
+    <section id="our-story" class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin-desktop py-section-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6">
+          <figure class="bg-surface-container-lowest border border-outline-variant p-gutter-md shadow-md">
+            <img src="images/image_20.png" alt="Barista pouring latte art in warm morning light" class="w-full h-[460px] object-cover">
+          </figure>
+        </div>
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg lg:pl-gutter-lg">
+          <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Chapter 06 — Our Story</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface text-balance">A Little Café. A Lot of Memories.</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+            Cafe Diaries is a place for good food, meaningful conversations and everyday moments worth remembering. Whether you&#39;re catching up with friends or enjoying a quiet cup of coffee, there&#39;s always another chapter waiting to be written.
+          </p>
+          <div class="pt-gutter-md border-t border-outline-variant">
+            <span data-design-text-token="handwritten-lg" class="font-handwritten text-handwritten-lg text-primary">Good food. Great coffee. Beautiful memories.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I: CAFÉ GALLERY -->
+    <section class="bg-surface-container-low border-y border-outline-variant py-section-lg">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop">
+        <div class="flex items-end justify-between mb-gutter-xl">
+          <div>
+            <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary block mb-gutter-xs">Chapter 07 — Polaroids &amp; Snapshots</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">From the Cafe Diaries Table.</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <figure class="col-span-4 bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <img src="images/image_17.png" alt="Café interior atmosphere" class="w-full h-64 object-cover">
+            <figcaption class="pt-gutter-xs"><span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Cozy interior</span></figcaption>
+          </figure>
+          <figure class="col-span-3 bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <img src="images/image_3.png" alt="Coffee cup" class="w-full h-64 object-cover">
+            <figcaption class="pt-gutter-xs"><span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Morning coffee</span></figcaption>
+          </figure>
+          <figure class="col-span-5 bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <img src="images/image_11.png" alt="Creamy pasta" class="w-full h-64 object-cover">
+            <figcaption class="pt-gutter-xs"><span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Signature pasta</span></figcaption>
+          </figure>
+          <figure class="col-span-5 bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <img src="images/image_18.png" alt="Books and board games" class="w-full h-56 object-cover">
+            <figcaption class="pt-gutter-xs"><span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Books &amp; board games</span></figcaption>
+          </figure>
+          <figure class="col-span-4 bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <img src="images/image_10.png" alt="Desserts" class="w-full h-56 object-cover">
+            <figcaption class="pt-gutter-xs"><span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Sweet desserts</span></figcaption>
+          </figure>
+          <figure class="col-span-3 bg-surface-container-lowest border border-outline-variant p-gutter-sm">
+            <img src="images/image_20.png" alt="Dining atmosphere" class="w-full h-56 object-cover">
+            <figcaption class="pt-gutter-xs"><span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-on-surface-variant">Freshly brewed</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION J: VISIT US -->
+    <section id="visit-us" class="max-w-7xl mx-auto px-page-margin-desktop py-section-lg">
+      <div class="grid grid-cols-12 gap-gutter-xl items-center">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-primary">Chapter 08 — Find Us</span>
+          <h2 data-design-text-token="display-md" class="font-display text-display-md text-on-surface">Your Next Chapter Starts Here.</h2>
+
+          <div class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Address</p>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">
+                Cafe Diaries<br>
+                First &amp; Second Floor, C 32, Block C, Amar Colony Market,<br>
+                New Delhi, Delhi 110024, India.
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Phone / WhatsApp</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">+91 9953906393</p>
+              </div>
+              <div>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">Reference Hours</p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">12:00 PM – 1:00 AM</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-gutter-sm pt-gutter-sm">
+            <a href="https://maps.google.com/?q=C+32+Block+C+Amar+Colony+Market+New+Delhi+110024" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg">Get Directions</span>
+            </a>
+            <a href="tel:+919953906393" class="inline-flex items-center gap-gutter-xs border border-secondary text-secondary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">call</span>
+              <span data-design-text-token="label-lg">Call Now</span>
+            </a>
+            <a href="https://wa.me/919953906393" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs border border-secondary text-secondary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg">WhatsApp Us</span>
+            </a>
+            <a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" class="inline-flex items-center gap-gutter-xs border border-primary text-primary px-gutter-md py-gutter-sm rounded-sm font-label text-label-lg hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Order Food</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Styled Editorial Map Preview -->
+        <div class="col-span-7 bg-surface-container border border-outline-variant p-gutter-lg rounded-xs relative min-h-[360px] flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-secondary uppercase tracking-wider">Amar Colony Market · Block C</span>
+            <span data-design-text-token="handwritten-sm" class="font-handwritten text-handwritten-sm text-primary">28.5624° N, 77.2454° E</span>
+          </div>
+          <div class="my-auto py-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <div class="w-14 h-14 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">location_on</span>
+            </div>
+            <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Cafe Diaries — C 32, Amar Colony</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">First &amp; Second Floor · Lajpat Nagar IV, New Delhi</p>
+          </div>
+          <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-sm">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Google Maps Preview</span>
+            <a href="https://maps.google.com/?q=C+32+Block+C+Amar+Colony+Market+New+Delhi+110024" target="_blank" rel="noopener" data-design-text-token="label-lg" class="font-label text-label-lg text-primary underline">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION K: FINAL CTA -->
+    <section class="bg-primary text-on-primary py-section-lg relative overflow-hidden">
+      <div class="max-w-4xl mx-auto px-page-margin-desktop text-center flex flex-col items-center gap-gutter-lg relative z-10">
+        <span data-design-text-token="handwritten-lg" class="font-handwritten text-handwritten-lg text-accent">Ready to order?</span>
+        <h2 data-design-text-token="display-lg" class="font-display text-display-lg text-on-primary text-balance">Make Today Delicious.</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-primary opacity-90 max-w-prose">
+          Your favorite café flavors are just a few clicks away.
+        </p>
+        <div class="flex items-center gap-gutter-md pt-gutter-sm">
+          <a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" class="bg-surface text-primary px-gutter-xl py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-surface-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Order Now</span>
+          </a>
+          <a href="https://wa.me/919953906393" target="_blank" rel="noopener" class="border border-on-primary text-on-primary px-gutter-xl py-gutter-md rounded-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Chat on WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SECTION L: FOOTER -->
+  <footer class="bg-secondary text-on-secondary py-section-sm border-t border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-outline">
+      <div class="lg:col-span-5 flex flex-col gap-gutter-sm">
+        <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-secondary">Cafe Diaries</span>
+        <span data-design-text-token="handwritten-md" class="font-handwritten text-handwritten-md text-accent">Every Bite Has a Story.</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary opacity-80 max-w-sm mt-gutter-xs">
+          First &amp; Second Floor, C 32, Block C, Amar Colony Market, New Delhi, Delhi 110024, India.
+        </p>
+      </div>
+
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-accent">Chapters</h3>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li><a href="#home" data-design-text-token="body-md" class="font-body text-body-md text-on-secondary hover:text-accent">Home</a></li>
+          <li><a href="../complete-food-menu-desktop/CompleteFoodMenuDesktop.html" data-design-text-token="body-md" class="font-body text-body-md text-on-secondary hover:text-accent">Menu</a></li>
+          <li><a href="#our-story" data-design-text-token="body-md" class="font-body text-body-md text-on-secondary hover:text-accent">Our Story</a></li>
+          <li><a href="#visit-us" data-design-text-token="body-md" class="font-body text-body-md text-on-secondary hover:text-accent">Visit Us</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col gap-gutter-sm">
+        <h3 data-design-text-token="label-lg" class="font-label text-label-lg uppercase tracking-wider text-accent">Connect</h3>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary tabular-nums">Phone: +91 9953906393</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary tabular-nums">WhatsApp: +91 9953906393</p>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary">Email: teamcafediaries@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin-desktop pt-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary opacity-75">
+        *Reference prices &amp; hours (12 PM – 1 AM) are editable placeholders. Orders are confirmed directly via WhatsApp; customer details are used solely for fulfillment.
+      </p>
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary opacity-75">Cafe Diaries · New Delhi</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let count = 2;
+      const badge = document.getElementById('bag-count-badge');
+      document.querySelectorAll('.add-to-bag-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          count += 1;
+          badge.textContent = String(count);
+          const label = btn.querySelector('span');
+          const prev = label.textContent;
+          label.textContent = 'Added';
+          setTimeout(() => { label.textContent = prev; }, 900);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
